@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amy Le's Cleaning LLC</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#e0f2fe', // sky-100
+                            DEFAULT: '#0ea5e9', // sky-500
+                            dark: '#0369a1', // sky-700
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for smooth appearance */
+        body { font-family: 'Inter', sans-serif; }
+        .hero-pattern {
+            background-color: #f0f9ff;
+            background-image: radial-gradient(#bae6fd 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen relative">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand text-white rounded-lg flex items-center justify-center text-xl shadow-md">
+                            <i class="fa-solid fa-sparkles"></i>
+                        </div>
+                        <span class="font-bold text-2xl text-gray-900 tracking-tight">Amy Le's Cleaning<span class="text-brand text-sm align-super ml-1">LLC</span></span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#home" class="text-gray-600 hover:text-brand font-medium transition-colors">Home</a>
+                    <a href="#services" class="text-gray-600 hover:text-brand font-medium transition-colors">Services</a>
+                    <a href="#supplies" class="text-gray-600 hover:text-brand font-medium transition-colors">Our Supplies</a>
+                    <a href="#about" class="text-gray-600 hover:text-brand font-medium transition-colors">About Us</a>
+                    <a href="#contact" class="text-gray-600 hover:text-brand font-medium transition-colors">Contact</a>
+
+                    <a href="tel:202-336-3881" class="bg-brand hover:bg-brand-dark text-white px-5 py-2.5 rounded-full font-medium transition-colors shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-phone"></i> 202-336-3881
+                    </a>
+                </div>
+
+                <!-- Mobile Menu & Share Buttons -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#home" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand hover:bg-gray-50 rounded-md">Home</a>
+                <a href="#services" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand hover:bg-gray-50 rounded-md">Services</a>
+                <a href="#supplies" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand hover:bg-gray-50 rounded-md">Our Supplies</a>
+                <a href="#about" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand hover:bg-gray-50 rounded-md">About Us</a>
+                <a href="#contact" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand hover:bg-gray-50 rounded-md">Contact</a>
+
+                <a href="tel:202-336-3881" class="block px-3 py-3 text-base font-medium text-brand font-bold bg-brand-light rounded-md mt-4">
+                    <i class="fa-solid fa-phone mr-2"></i> Call: 202-336-3881
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-pattern pt-16 pb-20 md:pt-28 md:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Content -->
+                <div class="lg:col-span-7 text-left fade-in">
+                    <span class="text-brand font-semibold tracking-wider uppercase text-sm mb-4 block">Professional Cleaning Services</span>
+                    <h1 class="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl mb-6">
+                        Spotless spaces, <br />
+                        <span class="text-brand">happy faces.</span>
+                    </h1>
+                    <p class="mt-3 text-base text-gray-600 sm:text-lg md:text-xl mb-10 leading-relaxed">
+                        Amy Le's Cleaning LLC provides top-tier residential and commercial cleaning services. We bring the sparkle back to your home or office so you can focus on what matters most.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="px-8 py-4 bg-brand text-white text-lg font-medium rounded-full hover:bg-brand-dark transition-all text-center shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                            Get a Free Quote
+                        </a>
+                        <a href="#services" class="px-8 py-4 bg-white text-gray-700 border border-gray-200 text-lg font-medium rounded-full text-center hover:bg-gray-50 transition-all shadow-sm">
+                            Our Services
+                        </a>
+                    </div>
+                </div>
+                <!-- Right Column: Clean-supplies Image & Happy Homeowner visual fallback -->
+                <div class="lg:col-span-5 relative">
+                    <div class="absolute inset-0 bg-brand rounded-3xl transform rotate-3 scale-105 opacity-20 blur-lg"></div>
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&q=80&w=800" alt="Professional Black housekeeper smiling and using premium cleaning supplies in a beautiful home" class="w-full h-[450px] object-cover" onerror="this.src='https://placehold.co/600x450/e0f2fe/0ea5e9?text=Professional+Cleaning'">
+                        <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-lg flex items-center gap-3">
+                            <div class="w-10 h-10 bg-brand text-white rounded-full flex items-center justify-center text-lg flex-shrink-0">
+                                <i class="fa-solid fa-house-chimney-sparkles"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-gray-900">Guaranteed Cleanliness</p>
+                                <p class="text-xs text-gray-500">Every room cleaned to perfection.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Our Cleaning Services</h2>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">Tailored cleaning solutions to fit your specific needs and schedule.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition-shadow border border-gray-100 group">
+                    <div class="w-14 h-14 bg-brand-light text-brand rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-house"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Residential Cleaning</h3>
+                    <p class="text-gray-600 leading-relaxed">Regular upkeep for your home, ensuring a consistently clean and comfortable living environment for you and your family.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition-shadow border border-gray-100 group">
+                    <div class="w-14 h-14 bg-brand-light text-brand rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Commercial Cleaning</h3>
+                    <p class="text-gray-600 leading-relaxed">Professional cleaning for offices and commercial spaces to maintain a pristine, welcoming, and productive workspace.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition-shadow border border-gray-100 group">
+                    <div class="w-14 h-14 bg-brand-light text-brand rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-broom"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Deep Cleaning</h3>
+                    <p class="text-gray-600 leading-relaxed">Thorough, top-to-bottom cleaning targeting hidden dirt, grime, and hard-to-reach areas for a complete refresh.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition-shadow border border-gray-100 group">
+                    <div class="w-14 h-14 bg-brand-light text-brand rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-truck-moving"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Move In/Out Cleaning</h3>
+                    <p class="text-gray-600 leading-relaxed">Detailed cleaning designed to prepare your new home for arrival or leave your old home spotless for the next occupants.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition-shadow border border-gray-100 group">
+                    <div class="w-14 h-14 bg-brand-light text-brand rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Eco-Friendly Cleaning</h3>
+                    <p class="text-gray-600 leading-relaxed">Using environmentally safe and non-toxic products that are tough on dirt but safe for kids, pets, and the planet.</p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition-shadow border border-gray-100 group">
+                    <div class="w-14 h-14 bg-brand-light text-brand rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Recurring Service</h3>
+                    <p class="text-gray-600 leading-relaxed">Weekly, bi-weekly, or monthly cleaning schedules available to ensure your space stays immaculate year-round.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supplies & Standards Section -->
+    <section id="supplies" class="py-20 bg-sky-50 border-t border-b border-sky-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Premium Cleaning Supplies Gallery Grid -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <div class="rounded-2xl overflow-hidden shadow-md border-2 border-white transform hover:scale-[1.02] transition-transform duration-300">
+                            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=400" alt="Professional cleaning supplies caddy filled with spray bottles, wipes, and sponges" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/400x300/e0f2fe/0ea5e9?text=Cleaning+Supplies'">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-md border-2 border-white transform hover:scale-[1.02] transition-transform duration-300">
+                            <img src="https://images.unsplash.com/photo-1610555356070-d0efb6505f21?auto=format&fit=crop&q=80&w=400" alt="Eco-friendly cleaning supplies with wooden brushes and organic sprays" class="w-full h-64 object-cover" onerror="this.src='https://placehold.co/400x400/e0f2fe/0ea5e9?text=Eco+Products'">
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="rounded-2xl overflow-hidden shadow-md border-2 border-white transform hover:scale-[1.02] transition-transform duration-300">
+                            <img src="https://images.unsplash.com/photo-1563453392-2d68241607f2?auto=format&fit=crop&q=80&w=400" alt="Aesthetic sanitizing sprays and glass-cleaner bottles" class="w-full h-64 object-cover" onerror="this.src='https://placehold.co/400x400/e0f2fe/0ea5e9?text=Premium+Sprays'">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-md border-2 border-white transform hover:scale-[1.02] transition-transform duration-300">
+                            <img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&q=80&w=400" alt="Clean surface and spotless microfibers" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/400x300/e0f2fe/0ea5e9?text=Sparkling+Spaces'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Premium Supplies Info -->
+                <div class="lg:col-span-6 text-left">
+                    <span class="text-brand font-semibold tracking-wider uppercase text-sm mb-4 block">Our Professional Gear</span>
+                    <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl mb-6">
+                        Top-Tier Supplies for a Healthier Sanctuary
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        At Amy Le's Cleaning LLC, we bring our own fully stocked, premium-grade cleaning kits. From high-efficiency particle vacuums to plant-based disinfectants, we prioritize safety, quality, and stellar results for you, your kids, and your pets.
+                    </p>
+
+                    <!-- Feature Info Cards -->
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100 flex items-start gap-4 hover:border-brand transition-colors">
+                            <div class="w-12 h-12 rounded-lg bg-green-50 text-green-600 flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-1">Eco-Friendly & Non-Toxic Products</h4>
+                                <p class="text-sm text-gray-600">We utilize biodegradable, botanically-derived solutions that are tough on grease and germs but completely safe for toddlers and pets.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100 flex items-start gap-4 hover:border-brand transition-colors">
+                            <div class="w-12 h-12 rounded-lg bg-sky-50 text-brand flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-1">Color-Coded Microfiber System</h4>
+                                <p class="text-sm text-gray-600">To maintain absolute hygiene and prevent cross-contamination, we use specialized, fresh microfiber cloths separated strictly by area (kitchen vs. restroom).</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100 flex items-start gap-4 hover:border-brand transition-colors">
+                            <div class="w-12 h-12 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-wind"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-1">Advanced HEPA Filtration</h4>
+                                <p class="text-sm text-gray-600">Our commercial-grade vacuums feature high-efficiency particulate air filters that capture 99.9% of dust, dander, and allergens.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 bg-white border-t border-gray-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-brand font-semibold tracking-wider uppercase text-sm mb-2 block">Meet our Founder</span>
+            <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl mb-8">Dedication, Trust, & Sparkly Clean Homes</h2>
+            
+            <div class="bg-sky-50/50 rounded-3xl p-8 md:p-12 border border-sky-100/80 shadow-sm mb-10 relative">
+                <!-- Top decoration icon -->
+                <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-brand text-white rounded-full flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-quote-left"></i>
+                </div>
+                
+                <p class="text-xl text-gray-700 leading-relaxed italic mb-6 pt-4">
+                    "Hi there! I am <strong>Amy Ayres</strong>, owner of Amy Le's Cleaning LLC. With deep roots in our community, my team and I are dedicated to offering cleaning solutions that are thorough, reliable, and perfectly tailored to your individual needs."
+                </p>
+                <p class="text-base md:text-lg text-gray-600 leading-relaxed mb-6">
+                    Whether treating a compact family apartment or maintaining corporate offices, we approach every task with a meticulous eye and friendly service. Let us take care of the details so you can walk in, breathe deep, and enjoy a completely spotless space.
+                </p>
+                
+                <div class="inline-flex flex-col items-center border-t border-gray-200/60 pt-4 px-6">
+                    <p class="text-lg font-bold text-gray-900 mb-0.5">Amy Ayres</p>
+                    <p class="text-xs text-brand font-semibold uppercase tracking-wider">Owner & Operator</p>
+                </div>
+            </div>
+            
+            <!-- Trust Metrics -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                <div class="flex items-center justify-center gap-3 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                    <span class="text-2xl text-brand"><i class="fa-solid fa-shield-check"></i></span>
+                    <span class="font-semibold text-gray-700 text-sm">Licensed & Insured Team</span>
+                </div>
+                <div class="flex items-center justify-center gap-3 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                    <span class="text-2xl text-brand"><i class="fa-solid fa-hands-holding-heart"></i></span>
+                    <span class="font-semibold text-gray-700 text-sm">Personal Touch Guarantee</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50 relative">
+        <!-- Decorative blob -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-brand-light opacity-50 blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-5">
+                    
+                    <!-- Contact Information -->
+                    <div class="lg:col-span-2 bg-brand text-white p-10 md:p-12 flex flex-col justify-between relative overflow-hidden">
+                        <!-- Decorative overlay -->
+                        <div class="absolute bottom-0 right-0 opacity-10 transform translate-x-1/4 translate-y-1/4">
+                            <i class="fa-solid fa-sparkles text-9xl"></i>
+                        </div>
+                        
+                        <div class="relative z-10">
+                            <h3 class="text-3xl font-bold mb-6">Get in Touch</h3>
+                            <p class="text-brand-light mb-10 text-lg">
+                                Ready for a spotless space? Contact us today for a free estimate or to schedule your next cleaning appointment.
+                            </p>
+                            
+                            <div class="space-y-8">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 text-xl">
+                                        <i class="fa-solid fa-user"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-brand-light uppercase tracking-wider font-semibold mb-1">Owner / Operator</p>
+                                        <p class="text-xl font-medium">Amy Ayres</p>
+                                        <p class="text-brand-light">Amy Le's Cleaning LLC</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start gap-4 group">
+                                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 text-xl group-hover:bg-white group-hover:text-brand transition-colors">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-brand-light uppercase tracking-wider font-semibold mb-1">Call or Text</p>
+                                        <a href="tel:202-336-3881" class="text-xl font-medium hover:text-brand-light transition-colors">202-336-3881</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start gap-4 group">
+                                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 text-xl group-hover:bg-white group-hover:text-brand transition-colors">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-brand-light uppercase tracking-wider font-semibold mb-1">Email Us</p>
+                                        <a href="mailto:amyle1980@gmail.com" class="text-lg font-medium hover:text-brand-light transition-colors break-all">amyle1980@gmail.com</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-3 p-10 md:p-12">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Request a Free Quote</h3>
+                        <form id="contactForm" class="space-y-6" onsubmit="handleFormSubmit(event)">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                    <input type="text" id="firstName" name="firstName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-shadow" placeholder="Jane">
+                                </div>
+                                <div>
+                                    <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                    <input type="text" id="lastName" name="lastName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-shadow" placeholder="Doe">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                    <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-shadow" placeholder="jane@example.com">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-shadow" placeholder="(555) 123-4567">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="serviceType" class="block text-sm font-medium text-gray-700 mb-2">Service Interested In</label>
+                                <select id="serviceType" name="serviceType" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-shadow bg-white">
+                                    <option value="residential">Residential Cleaning</option>
+                                    <option value="commercial">Commercial Cleaning</option>
+                                    <option value="deep">Deep Cleaning</option>
+                                    <option value="move">Move In/Out Cleaning</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-2">How can we help?</label>
+                                <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-shadow resize-none" placeholder="Please describe the size of your space and any specific needs..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-brand text-white font-bold py-4 px-6 rounded-lg hover:bg-brand-dark transition-colors shadow-md flex justify-center items-center gap-2 text-lg">
+                                <span>Send Request</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                        
+                        <!-- Success Message Toast (Hidden by default) -->
+                        <div id="successMessage" class="hidden mt-6 bg-green-50 border border-green-200 text-green-800 rounded-lg p-4 flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-green-500 text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold">Message Sent!</h4>
+                                <p class="text-sm mt-1">Thank you for contacting Amy Le's Cleaning LLC. We will get back to you shortly.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                
+                <!-- Brand Info -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 bg-brand text-white rounded flex items-center justify-center shadow-md">
+                            <i class="fa-solid fa-sparkles text-sm"></i>
+                        </div>
+                        <span class="font-bold text-xl tracking-tight">Amy Le's Cleaning</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        Dedicated to providing exceptional cleaning services with a personal touch. A clean space is a happy place.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 border-b border-gray-800 pb-2 inline-block">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-brand transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> Home</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-brand transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> Services</a></li>
+                        <li><a href="#supplies" class="text-gray-400 hover:text-brand transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> Our Gear</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-brand transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> About Amy</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-brand transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> Request Quote</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 border-b border-gray-800 pb-2 inline-block">Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-gray-400">
+                            <i class="fa-solid fa-user mt-1 text-brand"></i>
+                            <span>Amy Ayres, Owner</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-400">
+                            <i class="fa-solid fa-phone mt-1 text-brand"></i>
+                            <a href="tel:202-336-3881" class="hover:text-white transition-colors">202-336-3881</a>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-400">
+                            <i class="fa-solid fa-envelope mt-1 text-brand"></i>
+                            <a href="mailto:amyle1980@gmail.com" class="hover:text-white transition-colors break-all">amyle1980@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+                <p>&copy; <span id="year"></span> Amy Le's Cleaning LLC. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = mobileMenuBtn.querySelector('i');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenuIcon.classList.remove('fa-xmark');
+                mobileMenuIcon.classList.add('fa-bars');
+            } else {
+                mobileMenuIcon.classList.remove('fa-bars');
+                mobileMenuIcon.classList.add('fa-xmark');
+            }
+        });
+
+        // Close mobile menu on link click
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.classList.remove('fa-xmark');
+                mobileMenuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Form submission handling (Mock)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Visual feedback of sending
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            // Simulate network request
+            setTimeout(() => {
+                // Reset form
+                form.reset();
+                
+                // Restore button
+                submitBtn.innerHTML = originalBtnHtml;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                
+                // Show success message
+                successMessage.classList.remove('hidden');
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.classList.add('hidden');
+                }, 5000);
+                
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
